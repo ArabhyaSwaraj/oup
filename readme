@@ -193,3 +193,64 @@ git push -u origin main
 git remote add origin https://github.com/ArabhyaSwaraj/oup.git
 git branch -M main
 git push -u origin main
+
+
+
+
+
+
+Part 10 - Add GitHub Actions (CI)     
+    Inside project root create:
+        .github/workflows
+            playwright.yml
+ 
+        name: Playwright Tests
+ 
+        on:
+            push:
+                branches: [main]
+ 
+        jobs:
+            test:   
+                runs-on: ubuntu-lates
+            steps:
+                - uses: actions/checkout@v3
+                - uses: actions/setup-node@v3
+                  with:
+                    node-version:20
+ 
+                - run: npm install
+                - run: npx playwright install --with-deps
+                - run: npx playwright test
+                - uses: actions/upload-artifact@v3
+                  if: always()
+                    with:
+                        name: playwright-report
+                        path: playwright-report/
+ 
+                    
+Push again:
+    git add .
+    git commit -m "Add CI workflow"
+    git push
+ 
+Go to GitHub -> Click Actions
+    Tests running automatically  
+    HTML report as artifact
+ 
+    Now your project is:
+        Parallel
+        Cross-browser
+        CI automated
+        Production ready.  
+ 
+Parallel Execution: workers 3
+Cross-Browser Testing: projects: [ {browserName: 'Chromium'}, {} ]
+    Each test runs once per browser.
+ 
+CI - Continuous Integration
+    Git
+    GitHub
+    GitHub Actions
+ 
+    Now every push runs test automatically.
